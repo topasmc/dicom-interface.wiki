@@ -1,6 +1,12 @@
-This is a step-by-step guide on how to implement a new treatment machine and perform TOPAS simulations with this new treatment machine.
+This is a step-by-step guide about how to implement a new treatment machine and perform TOPAS simulations with the new treatment machine. In dicom-interface, there are two ways to implement the machine specific beam models:
+- using external file, called `machine description file` (no programming required).
+- direct implementation of a user defined `treatment_machine` class. (C++ proramming required).
 
-## Implement your MC model
+Both approaches have pros and cons, for example, although the direct implementation requires C++ programming knowledge and understand of the concepts used in this library, you can implement versatile details about your system. We recommend to start with `machine description file` and consider the direct implementation if there are details that the `machine description file` cannot cover enough.
+
+We will explain these two approahces in this page.
+
+**Example treatment machine**
 
 Here is the information for the system we will create:
 - Institute name: RBE
@@ -8,12 +14,88 @@ Here is the information for the system we will create:
 - beam delivery technique: MODULATED (spot-scanning)
 - A DICOM-RT Ion file to be simulated: rti_rbe_plan.dcm 
 
-One file (rbe_1p1.hpp) needs to be created to describe the treatment machine.
-Another file (treatment_session.hpp) needs to be edited.
+###Method 1. Using machine description file
+-----
+see the file: **rti/treatment_machines/pbs/rbe_1p1.table**
 
-### Treatment machine (rbe_1p1.hpp)
+```json
+[geometry]
+# key value1 value2
+SAD(mm)          1800  2000
+rangeshifter(mm) 300 300
+#rangeshifter(mm) 80  0 #circle
+#rangeshifter_wet 1.15
+aperture(mm) 400 400
+#aperture(mm) 70 0 #circle
+
+[rangeshifter_thickness]
+"30mm" 30
+"40mm" 40
+"50mm" 50
+"60mm" 60
+"70mm" 70
+"80mm" 80
+
+[spot]
+# Nominal Energy (MeV), Energy(MeV), Energy Spread (MeV), ratio, xp (rad), yp (rad), x (cm), y (cm)
+60.0     60.0  0.0    1.0    0.0    0.0   0.0    0.0    
+250.0   250.0  0.0    1.0    0.0    0.0   0.0    0.0 
+
+[time]
+# key value
+E(sec) 2
+I(nA)  2
+dT_up(ms) 3
+dT_down(ms) 3
+set_x(ms) 0.005
+set_y(ms) 0.005
+velocity_x(m/sec) 30
+velocity_y(m/sec) 3
+```
+
+The file consists of sections and key-value pairs in each section. Currently keys are hard-coded so you cannot change except for `[rangeshifter_thickness]`. `#` character is reserved for comment. 
+
+We support four-sections, such as `[geometry]`, `[rangeshifter_thickness]`, `[spot]`, and `[time]`.
+
+##### [geometry]
+- ```SAD(mm) sad_x sad_y```: source to axis distance for x and y axis, respectively
+- ```rangeshifter(mm) val1 val2``` : cross-sectional dimension of range shifter, if `val2` is `0`, range shifter is considered as cylinder. For non zero `val2`, a box rangeshifter is created.
+- ```rangeshifter_wet val```: Unlike TPS, MC tracks particles through physical rangeshifters mostly. If the range-shifter's thickness is given in water equivalent in your DICOM RT-Ion, the `val` will be used to calculate the physical thickness. 
+- ```aperture(mm) val1 val2``` : cross-sectional dimension of aperture, if `val2` is `0`, aperture is considered as cylinder. For non zero `val2`, a box type aperture is created.
+
+##### [rangeshifter-thickness]
+This section can be omiited if your DICOM-RT Ion gives the thickness value in water equivalent value (300A,0366). However, depending on TPS and institute, the RangeShifter ID is often used to imply the thickness. This section describes how to convert range-shifter ID to physical thickness in mm. 
+- ```"key"  val``` : ```"key"``` is rangeshifter ID and `val` is its thickness.
+
+##### [spot]
+This specifies the conversion rule from `Nominal Beam Energy` (300A,0114) to the specification of beamlet distribution functions, e.g., mean and std of a spatial distribution, momentum direction distribution, and MU or NP to number of histories to be simulated. 
+- ```key``` : `Nominal Beam Energy` in a control point.
+- ```val1 val2``` : mean and std of energy distribution, respectively.
+- ```val3``` :  conversion ratio of number of histories to be simulated per MU or NP.
+- ```val4 val4``` : std of direction cosine of X-Y
+- ```val5 val6``` : std of spatial distribution at isocenter. If ```val4``` and ```val5``` are ommited, FWHM/2.355 will be taken for this distribution.
+
+##### [time]
+Parameters to calculate time-structure of beam on/off.
+- ```E(sec) val```  : Time required for energy changing
+- ```I(nA) val```   : Constant beam current. beam-on time is calculated NP/```val``` or MU/```val```
+- ```dT_up(ms) val```    : pulse latency to on 
+- ```dT_down(ms) val```  : pulse latency to off
+- ```set_x(ms) val```    : pulse settling time in x 
+- ```set_y(ms) val```    : pulse settling time in y
+- ```velocity_x(m/sec) val``` : scan speed along x axis
+- ```velocity_y(m/sec) val``` : scan speed along y axis
+
+Thus, Beam on time is ```MU/I(nA)``` or ```NP/I(nA)```. Beam off time is the sum of energy changing, latency (on-off), spot settling time, and spot moving time. However, when energy is changed, the latency, settling time, and moving time will be included in energy changing time.
+
+To test your machine description file with command line tool, see below chapter 3.
+
+###Method 2: Direct implementation
 ----- 
 
+For direct class implementation, one file (rbe_1p1.hpp) needs to be created to describe the treatment machine and one existing file (treatment_session.hpp) needs to be edited.
+
+####2.1 create a machine specific class
 Create a new treatment machine file, `rbe_1p1.hpp` and put somewhere (see below) in your system.
 
 ```bash
@@ -59,25 +141,21 @@ And you need to implement the following methods:
     rti::beamlet<T>
     characterize_beamlet(const rti::beam_module_ion::spot& s)
     {
-        //Energy distribution
-        // 1. a function returns s.e always.
-        auto energy = new rti::const_1d<T>({s.e},{0});
-        
-        //Fluence distribution
-        // 1. beamlet direction, from SAD to spot-position.
-        rti::vec3<T> dir(std::atan(s.x/treatment_machine_ion<T>::SAD_[0]),
-                         std::atan(s.y/treatment_machine_ion<T>::SAD_[1]),
-                         -1.0);
 
-        // 2. new x-y position at source plane
-        // Because we are generating histories at pos.z, the x-y positions need to be updated.
-        rti::vec3<T> pos(0, 0, rti::treatment_machine_ion<T>::source_to_isocenter_mm_);
-        pos.x = (treatment_machine_ion<T>::SAD_[0] - pos.z) * dir.x ;
-        pos.y = (treatment_machine_ion<T>::SAD_[1] - pos.z) * dir.y ;
+        // 1. energy distribution 
+        // constant energy
+        auto energy = new rti::const_1d<T>({s.e},{0});
+
+	    // 2. X-Y position at z
+        // DIR vector at beam(x,y,z)
+        rti::vec3<T> iso(s.x, s.y, 0);
+        rti::vec3<T> beam = this->beam_starting_position(iso,rti::treatment_machine_ion<T>::source_to_isocenter_mm_);
+        rti::vec3<T> dir = iso - beam;
+        dir.normalize(); 
         
-        // 3. Complete a phase-space distribution
+        // 3. Complete fluence distribution
         // this samples x, x', y, y', z, z'
-        std::array<T,6> spot_mean = {pos.x, pos.y, pos.z, dir.x, dir.y, -1};
+        std::array<T,6> spot_mean = {beam.x, beam.y, beam.z, dir.x, dir.y, dir.z};
         std::array<T,6> spot_sigm = {s.fwhm_x/T(2.355), s.fwhm_y/T(2.355), 0.0, 0.0, 0.0, 0.0};
         std::array<T,2> corr      = {0.0, 0.0};
         auto fluence= new rti::phsp_6d<T>(spot_mean, spot_sigm, corr);
@@ -160,7 +238,7 @@ And you need to implement the following methods:
     }
     ```
 
-## Treatment session
+####2.1 register in treatment_session
 -----
 
 This is a step to register a new treatment machine `rbe_1p1` in `treatment_session`, especially in `create_machine`.
@@ -185,7 +263,7 @@ create_machine(
 }    
 ```
 
-### Test with RTI example
+###3. Test with command line tool
 ----- 
 The aim of this step is to check your treatment_machine, "RBE" is working in `RTI` context.
 
@@ -203,6 +281,15 @@ This option is useful to do a quick check whether your implementation works.
 $  ./treatment_session --rti ../../treatment_machines/rbe/rtip_demo.dcm --bnumber 1 --pph -1 --output hist.txt
 ```
 If everything works good, you are ready to run TOPAS simulations with your new treatment machine.
+
+or 
+```bash
+$  ./treatment_session --rti ../../treatment_machines/rbe/rtip_demo.dcm --bnumber 1 --pph -1 --machine pbs:../../treatment_machines/pbs/rbe_1p1.table --output hist.txt
+```
+
+#### Test machine descrption file
+
+#### Test direct class
 
 ## TOPAS
 ----- 
@@ -223,7 +310,6 @@ include_directories (
     ${PROJECT_SOURCE_DIR}/Geant4Headers
     ${PROJECT_SOURCE_DIR}/include
     /<your_sw_path>/rti.git/
-    /<your_sw_path>/rti.git/1p1
     /<your_gdcm_include_path>/gdcm-<version>/
 )
 ```
