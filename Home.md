@@ -4,7 +4,7 @@ The wiki pages describe how to configure a MC model for your beam delivery syste
 
 **Fig.1** shows the interaction between TOPAS Monte Carlo engine and **RTI**. 
 
-<img src="pics/sw_components.png">
+<img src="pics/system_diagram.png">
 
 <em>**Figure 1.** Diagram of interaction between **RTI** and TOPAS MC code. TOPAS gets geometry and beam source from **RTI** object, **treatment_session**, as a function of the beam ID. Beam ID is either a number or a string.</em>
 
