@@ -1,4 +1,4 @@
-###3. Test with command line tool
+### 3. Test with command line tool
 ----- 
 The aim of this step is to check your treatment_machine, "RBE" is working in `RTI` context.
 
