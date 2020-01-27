@@ -14,7 +14,7 @@ Here is the information for the system we will create:
 - beam delivery technique: MODULATED (spot-scanning)
 - A DICOM-RT Ion file to be simulated: rti_rbe_plan.dcm 
 
-###Method 1. Using machine description file
+### Method 1. Using machine description file
 -----
 see the file: **rti/treatment_machines/pbs/rbe_1p1.table**
 
@@ -90,7 +90,7 @@ Thus, Beam on time is ```MU/I(nA)``` or ```NP/I(nA)```. Beam off time is the sum
 
 To test your machine description file with command line tool, see below chapter 3.
 
-###Method 2: Direct implementation
+### Method 2: Direct implementation
 ----- 
 
 For direct class implementation, one file (rbe_1p1.hpp) needs to be created to describe the treatment machine and one existing file (treatment_session.hpp) needs to be edited.
@@ -238,7 +238,7 @@ And you need to implement the following methods:
     }
     ```
 
-####2.1 register in treatment_session
+#### 2.1 register in treatment_session
 -----
 
 This is a step to register a new treatment machine `rbe_1p1` in `treatment_session`, especially in `create_machine`.
@@ -263,7 +263,7 @@ create_machine(
 }    
 ```
 
-###3. Test with command line tool
+### 3. Test with command line tool
 ----- 
 The aim of this step is to check your treatment_machine, "RBE" is working in `RTI` context.
 
