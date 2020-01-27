@@ -4,6 +4,10 @@
 
 **Tutorials**
 * [Create new treatment machine](How-to-create-your-treatment-machine)
+    * [Using machine description file](using-machine-description-file)
+    * [Direct implementation](direct-implementation)
+* [Test with command line tool](test-with-cli)
+* [Test with TOPAS](test-with-topas)
 
 **RTI components**
 * [DICOM handling](How-to-get-DICOM-values)
