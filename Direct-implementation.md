@@ -146,7 +146,7 @@ And you need to implement the following methods:
     }
     ```
 
-#### 2.1 Register in treatment_session
+#### 2.2 Register in treatment_session
 -----
 
 This is a step to register a new treatment machine `rbe_1p1` in `treatment_session`, especially in `create_machine`.
