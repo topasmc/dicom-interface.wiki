@@ -3,7 +3,7 @@
 
 For direct class implementation, one file (rbe_1p1.hpp) needs to be created to describe the treatment machine and one existing file (treatment_session.hpp) needs to be edited.
 
-#### 2.1 create a machine specific class
+#### 2.1 Create a machine specific class
 Create a new treatment machine file, `rbe_1p1.hpp` and put somewhere (see below) in your system.
 
 ```bash
@@ -146,7 +146,7 @@ And you need to implement the following methods:
     }
     ```
 
-#### 2.1 register in treatment_session
+#### 2.1 Register in treatment_session
 -----
 
 This is a step to register a new treatment machine `rbe_1p1` in `treatment_session`, especially in `create_machine`.
