@@ -32,7 +32,7 @@ Let's run a simple run with your beam model with TOPAS.
 For more information about TOPAS extensions including parameter file, see [TOPAS extensions](Topas-extensions).
 
 ```bash
-$ cd /your_sw_path/rti/example/topas/
+$ cd /your_sw_path/rti/topas/tutorial
 $ topas rti_beam_view.txt
 ```
 
