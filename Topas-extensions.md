@@ -153,15 +153,31 @@ This section shows an example to utilize `RTI` with TOPAS for clinical applicati
 
 For patient calculations,
 ```bash
-$ topas plan_ch1.txt 
-$ topas plan_ch1_viewer.txt
+$ topas plan_hu_view.txt
 ```
 
-For QA calculations, 
+<img src="pics/plan_hu_view.png">
+
+You can run simulation by clicking 'run' button (left top) on GUI. You will see like following image.
+
+<img src="pics/plan_hu_view_after_run.png">
+
+If you don't need visualization anymore, you can just run topas. 
+```bash
+$ topas plan_hu.txt 
+```
+
+
+For QA calculations, you will see water box instead of CT.
+```bash
+$ topas QA_view.txt
+```
+
+As plan example, you can simply perform QA simulation without visualization.
 ```bash
 $ topas QA.txt 
-$ topas QA_viewer.txt
 ```
+
 
 ### Patient calculation
 
