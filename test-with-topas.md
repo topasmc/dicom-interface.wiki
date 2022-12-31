@@ -9,7 +9,7 @@ Go to your topas installation directory and compile with extensions.
 $ cd /<your_topas_path>/
 ```
 
-Add two lines in CMakeList.txt as following:
+Add two lines in CMakeList.txt (in TOPAS) as following:
 ```cmake
 include_directories (
     ${CMAKE_BINARY_DIR}
@@ -17,12 +17,13 @@ include_directories (
     ${PROJECT_SOURCE_DIR}/Geant4Headers
     ${PROJECT_SOURCE_DIR}/include
     /<your_sw_path>/rti.git/
-    /<your_gdcm_include_path>/gdcm-<version>/
+    /<your_sw_path>/rti.git/gdcm-2.6
 )
 ```
 
+
 ```bash
-$ cmake -DTOPAS_EXTENSIONS_DIR=/<your_sw_path>/rti/topas/rtion .
+$ cmake -DTOPAS_EXTENSIONS_DIR=/<your_sw_path>/rti.git/rti/topas/rtion .
 $ make -j4
 ```
 
@@ -32,8 +33,8 @@ Let's run a simple run with your beam model with TOPAS.
 For more information about TOPAS extensions including parameter file, see [TOPAS extensions](Topas-extensions).
 
 ```bash
-$ cd /your_sw_path/rti/example/topas/
-$ topas rti_beam_view.txt
+$ cd /your_sw_path/rti.git/topas/tutorial/
+$ topas beam_view.txt
 ```
 
 You will see a picture like
