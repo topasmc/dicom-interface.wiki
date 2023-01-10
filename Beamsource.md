@@ -1,4 +1,4 @@
-Beamsource has a heirarchical structure. It consists of beamlets, each beamlet consists of distribution functions of energy and phase-space variables. 
+Beamsource has a hierarchical structure. It consists of beamlets, each beamlet consists of distribution functions of energy and phase-space variables. 
 
 ### Distributions
 ---------------------------
