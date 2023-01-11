@@ -143,6 +143,8 @@ dc:So/RTION/GantryAngle         = 0 deg
 dc:So/RTION/PatientSupportAngle = 0 deg
 ```
 
+Note that the total number of histories simulated in TOPAS equals the number of protons of a beamlet (i.e. the meterset weight from the rtplan.dcm file) divided by the variable ParticlesPerHistory (user-set in the TOPAS input file).
+
 ## Applications
 
 This section shows an example to utilize `RTI` with TOPAS for clinical applications. It does not require complicated scripts that reads in DICOM files and output to TOPAS input parameters. But we still need some of DICOM related information, such as file name and beam name. For those information, please take a look `DICOM_variables.txt`.
