@@ -56,7 +56,7 @@ This specifies the conversion rule from `Nominal Beam Energy` (300A,0114) to the
 - ```key``` : `Nominal Beam Energy` in a control point.
 - ```val1 val2``` : mean and std of energy distribution, respectively.
 - ```val3``` :  conversion ratio of number of histories to be simulated per MU or NP.
-- ```val4 val4``` : std of direction cosine of X-Y or rather of asin?, see https://topas.readthedocs.io/en/latest/parameters/source/emittance.html
+- ```val4 val4``` : std of direction cosine of X-Y or rather of arcsin?, see https://topas.readthedocs.io/en/latest/parameters/source/emittance.html
 - ```val5 val6``` : std of spatial distribution at SID. If ```val4``` and ```val5``` are ommited, FWHM/2.355 will be taken for this distribution.
 
 ##### [time]
