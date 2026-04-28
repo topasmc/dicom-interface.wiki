@@ -31,7 +31,7 @@ And you need to implement the following methods:
         treatment_machine_ion<T>::SAD_[1] = 2000.0;
     }
     ```
-- ``characterize_history`` is a method where you put the conversion rule from the spot's meterset (MU or NP) to number of histories to be simulated. ``scale`` is a factor for particles per history. This factor is important because the real number of protons to be simulated is too high to complete in a reasonable amount of time. This example assumed that the meterset is the number of particles (NP).
+- ``characterize_history`` is a method where you put the conversion rule from the spot's meterset (MU or NP) to number of histories to be simulated. ``scale`` is a particle decimation factor, by how much we scale down the real number of protons in an RTplan spot, ie we only simulate one history (proton) every ``scale`` real protons. This factor is important because the real number of protons to be simulated is too high to complete in a reasonable amount of time. This example assumed that the meterset is the number of particles (NP).
   ```C++
     virtual size_t
     characterize_history(
