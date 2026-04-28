@@ -103,7 +103,7 @@ s:So/RTION/Componenet = "IEC_F"
 s:So/RTION/File       = Ge/RTION/File 
 i:So/RTION/BeamNumber = Ge/RTION/BeamNumber
 d:So/RTION/SID        = 39.0 cm          #where the beam starts
-u:So/RTION/ParticlesPerHistory = 100000 #one-history corresponds 100_000 real protons
+u:So/RTION/ParticlesPerHistory = 100000 # decimation factor. only simulate one proton (history) every 100_000 real protons
 # b:So/RTION/NormalizeHistoriesPerDose = "T"  #not yet implemented (July 29, 2019)
 # ----------------
 # Position of isocenter w.r.t mother volume
@@ -143,7 +143,7 @@ dc:So/RTION/GantryAngle         = 0 deg
 dc:So/RTION/PatientSupportAngle = 0 deg
 ```
 
-Note that the total number of histories simulated in TOPAS equals the number of protons of a beamlet (i.e. the meterset weight from the rtplan.dcm file) divided by the variable ParticlesPerHistory (user-set in the TOPAS input file).
+Note that the total number of histories simulated in TOPAS equals the number of protons of a beamlet (i.e. the meterset weight from the rtplan.dcm file) divided by the decimation factor "ParticlesPerHistory" (user-set in the TOPAS input file).
 
 ## Applications
 
