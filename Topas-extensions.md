@@ -180,6 +180,7 @@ As plan example, you can simply perform QA simulation without visualization.
 $ topas QA.txt 
 ```
 
+For a more advanced example with 20 proton patient cases, check out https://github.com/SebastiaanBreedveld/TROTS/tree/master/TOPAS_simulation
 
 ### Patient calculation
 
