@@ -41,3 +41,5 @@ $ topas beam_view.txt
 You will see a picture like
 
 <img src="pics/result_beam_view.png">
+
+For a more advanced example with 20 proton patient cases, check out https://github.com/SebastiaanBreedveld/TROTS/tree/master/TOPAS_simulation
