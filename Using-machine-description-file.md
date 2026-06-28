@@ -21,9 +21,9 @@ aperture(mm) 400 400
 "80mm" 80
 
 [spot]
-# Nominal Energy (MeV), Energy(MeV), Energy Spread (MeV), ratio, xp (rad), yp (rad), x (mm), y (mm)
-60.0     60.0  0.0    1.0    0.0    0.0   0.0    0.0    
-250.0   250.0  0.0    1.0    0.0    0.0   0.0    0.0 
+# Nominal Energy (MeV), Energy(MeV), Energy Spread (MeV), ratio, xp (rad), yp (rad), x (mm), y (mm), ParticlesPerMU (optional)
+60.0     60.0  0.0    1.0    0.0    0.0   0.0    0.0    1.0
+250.0   250.0  0.0    1.0    0.0    0.0   0.0    0.0    1.0
 
 [time]
 # key value
@@ -58,6 +58,7 @@ This specifies the conversion rule from `Nominal Beam Energy` (300A,0114) to the
 - ```val3``` :  conversion ratio of number of histories to be simulated per MU or NP.
 - ```val4 val4``` : std of direction cosine of X-Y or rather of arcsin?, see https://topas.readthedocs.io/en/latest/parameters/source/emittance.html
 - ```val5 val6``` : std of spatial distribution at SID. If ```val4``` and ```val5``` are ommited, FWHM/2.355 will be taken for this distribution.
+- ```val7``` : if missing, it's assumed to be 1.0. It represents the number of particles per MU, ie how to convert from monitor units (MU) to number of particles (NP) if the RTplan has as dosimeter unit 'MU' instead of 'NP'.
 
 ##### [time]
 Parameters to calculate time-structure of beam on/off.
