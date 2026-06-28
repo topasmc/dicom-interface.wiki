@@ -21,9 +21,9 @@ aperture(mm) 400 400
 "80mm" 80
 
 [spot]
-# Nominal Energy (MeV), Energy(MeV), Energy Spread (MeV), ratio, xp (rad), yp (rad), x (mm), y (mm), ParticlesPerMU (optional)
-60.0     60.0  0.0    1.0    0.0    0.0   0.0    0.0    1.0
-250.0   250.0  0.0    1.0    0.0    0.0   0.0    0.0    1.0
+# Nominal Energy (MeV), Energy(MeV), Energy Spread (MeV), xp (rad), yp (rad), x (mm), y (mm), ratio, ParticlesPerMU (optional)
+60.0     60.0  0.0    0.0    0.0   0.0    0.0    1.0    1.0
+250.0   250.0  0.0    0.0    0.0   0.0    0.0    1.0    1.0
 
 [time]
 # key value
@@ -55,10 +55,10 @@ This section can be omiited if your DICOM-RT Ion gives the thickness value in wa
 This specifies the conversion rule from `Nominal Beam Energy` (300A,0114) to the specification of beamlet distribution functions, e.g., mean and std of a spatial distribution, momentum direction distribution, and MU or NP to number of histories to be simulated. 
 - ```key``` : `Nominal Beam Energy` in a control point.
 - ```val1 val2``` : mean and std of energy distribution, respectively.
-- ```val3``` :  conversion ratio of number of histories to be simulated per MU or NP.
-- ```val4 val4``` : std of direction cosine of X-Y or rather of arcsin?, see https://topas.readthedocs.io/en/latest/parameters/source/emittance.html
-- ```val5 val6``` : std of spatial distribution at SID. If ```val4``` and ```val5``` are ommited, FWHM/2.355 will be taken for this distribution.
-- ```val7``` : if missing, it's assumed to be 1.0. It represents the number of particles per MU, ie how to convert from monitor units (MU) to number of particles (NP) if the RTplan has as dosimeter unit 'MU' instead of 'NP'.
+- ```val3 val4``` : std of direction cosine of X-Y or rather of arcsin?, see https://topas.readthedocs.io/en/latest/parameters/source/emittance.html
+- ```val5 val6``` : std of spatial distribution at SID. If ```val3``` and ```val4``` are ommited, FWHM/2.355 will be taken for this distribution.
+- ```val7``` : fluence correction scaling factor of number of histories to be simulated. It's usually a value around 1
+- ```val8``` : if missing, it's assumed to be 1.0. It represents the number of particles per MU, ie how to convert from monitor units (MU) to number of particles (NP) if the RTplan has as dosimeter unit 'MU' instead of 'NP'. It's usually a value around 1e6 to 1e8
 
 ##### [time]
 Parameters to calculate time-structure of beam on/off.
